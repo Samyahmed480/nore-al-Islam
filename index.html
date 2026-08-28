@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>نور الإسلام | البوابة الإسلامية الشاملة والمصحف الإلكتروني</title>
+  <meta name="description" content="تطبيق نور الإسلام الشامل: القرآن الكريم بالرسم العثماني، التفسير، التلاوات الصوتية، مواقيت الصلاة الدقيقة، القبلة، الأذكار، الأحاديث، وإذاعات القرآن مع العمل بدون إنترنت Offline-First.">
+
+  <!-- Google Fonts: Cairo, Amiri, Amiri Quran, Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- حاوية التطبيق الرئيسية -->
+  <div class="app-container">
+
+    <!-- القائمة الجانبية (Sidebar) للشاشات الكبيرة -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <i class="fas fa-mosque"></i>
+        </div>
+        <div class="logo-text">
+          <h1>نور الإسلام</h1>
+          <p>البوابة الإسلامية الشاملة</p>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a class="nav-link active" data-tab="prayer">
+            <i class="fas fa-clock"></i>
+            <span>مواقيت الصلاة والأذان</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="qibla">
+            <i class="fas fa-kaaba"></i>
+            <span>اتجاه القبلة المشرفة</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="quran">
+            <i class="fas fa-book-quran"></i>
+            <span>القرآن الكريم والتلاوة</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="azkar">
+            <i class="fas fa-hands-praying"></i>
+            <span>حصن المسلم والأذكار</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="sebha">
+            <i class="fas fa-circle-dot"></i>
+            <span>السبحة الإلكترونية</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="hadith">
+            <i class="fas fa-scroll"></i>
+            <span>الأحاديث النبوية</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="radios">
+            <i class="fas fa-radio"></i>
+            <span>إذاعات القرآن والبث الحي</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="asmaa">
+            <i class="fas fa-kaaba"></i>
+            <span>أسماء الله الحسنى</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="zakat">
+            <i class="fas fa-hand-holding-dollar"></i>
+            <span>حاسبة الزكاة الذكية</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="names">
+            <i class="fas fa-users"></i>
+            <span>الأسماء الإسلامية</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="calendar">
+            <i class="fas fa-calendar-days"></i>
+            <span>التقويم والمناسبات</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="bookmarks">
+            <i class="fas fa-bookmark"></i>
+            <span>الفواصل والمحفوظات</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="settings">
+            <i class="fas fa-gear"></i>
+            <span>الإعدادات والموقع</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="offline-badge" id="network-status-badge">
+          <i class="fas fa-wifi"></i>
+          <span>متصل بالإنترنت</span>
+        </div>
+        <button class="action-btn" title="تغيير الثيم" onclick="const s = storage.getSettings(); const next = s.theme === 'dark' ? 'royal' : (s.theme === 'royal' ? 'light' : 'dark'); storage.saveSettings({theme: next}); app.applySavedTheme();">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- منطقة المحتوى الرئيسي -->
+    <main class="main-content">
+
+      <!-- الشريط العلوي (Top Bar) -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="action-btn" id="mobile-menu-btn" title="القائمة الرئيسية">
+            <i class="fas fa-bars"></i>
+          </button>
+          <button class="search-trigger-btn" title="بحث سريع (Ctrl + K)">
+            <i class="fas fa-magnifying-glass"></i>
+            <span>بحث في القرآن والأحاديث...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+
+        <div class="top-bar-center">
+          <div class="persistent-prayer-ticker" id="top-prayer-ticker" onclick="app.switchTab('prayer')" title="انقر لعرض مواقيت الصلاة كاملة">
+            <span class="ticker-dot"></span>
+            <i class="fas fa-bell"></i>
+            <span id="ticker-prayer-label">الصلاة القادمة: <strong id="ticker-prayer-name">--</strong> خلال <strong id="ticker-countdown">--:--:--</strong></span>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="action-btn" title="الفواصل" onclick="app.switchTab('bookmarks')">
+            <i class="fas fa-bookmark"></i>
+          </button>
+          <button class="action-btn" title="المسبحة السريعة" onclick="app.switchTab('sebha')">
+            <i class="fas fa-circle-dot"></i>
+          </button>
+          <button class="action-btn" title="الإعدادات والأذان" onclick="app.switchTab('settings')">
+            <i class="fas fa-sliders"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- 1. قسم مواقيت الصلاة والأذان (Section: Prayer Times) -->
+      <!-- ===================================================================== -->
+      <section class="page-section active" id="section-prayer">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-mosque"></i> مواقيت الصلاة والأذان</h2>
+            <p>﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾ - حساب فلكي دقيق مع أذان صوتي وتنبيهات مستمرة في الوقت الفعلي.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-secondary" onclick="app.switchTab('settings')">
+              <i class="fas fa-sliders"></i> إعدادات الأذان والمواقيت
+            </button>
+            <button class="btn btn-primary" id="btn-prayer-refresh">
+              <i class="fas fa-rotate"></i> تحديث المواقيت
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة العد التنازلي والتاريخ الهجري -->
+        <div class="prayer-hero-card">
+          <div class="prayer-hero-info">
+            <div class="hijri-date-badge" id="prayer-hijri-date">-- رمضان ---- هـ</div>
+            <div class="gregorian-date" id="prayer-gregorian-date">-- / -- / ----</div>
+            <div class="prayer-location-info">
+              <i class="fas fa-location-dot"></i>
+              <span id="prayer-location-text">القاهرة، مصر</span>
+            </div>
+            <div class="next-prayer-badge">
+              <i class="fas fa-bell"></i>
+              <span>الصلاة القادمة: <strong id="next-prayer-name">الظهر</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقات أوقات الصلوات الست -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <h3 style="color: var(--accent-gold-light); font-size: 1.2rem; margin: 0;">
+            <i class="fas fa-mosque" style="margin-left: 8px;"></i> مواقيت الصلاة لليوم
+          </h3>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-secondary btn-sm" onclick="app.switchTab('qibla')">
+              <i class="fas fa-kaaba"></i> اتجاه القبلة
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="app.switchTab('settings')">
+              <i class="fas fa-gear"></i> ضبط الإعدادات
+            </button>
+          </div>
+        </div>
+
+        <div class="prayer-times-row" id="prayer-cards-container">
+          <!-- ديناميكي من JS -->
+        </div>
+
+        <!-- أزرار الإجراءات السريعة -->
+        <div class="grid-2" style="margin-top: 20px;">
+          <div class="card" style="display: flex; align-items: center; justify-content: space-between; padding: 18px 22px;">
+            <div>
+              <h4 style="color: var(--accent-gold-light); margin-bottom: 4px; font-size: 1.05rem;">
+                <i class="fas fa-kaaba"></i> معرفة اتجاه القبلة المشرفة
+              </h4>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">بوصلة تفاعلية دقيقة مع حساب المسافة لمكة وحساس الموبايل</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="app.switchTab('qibla')">
+              افتح البوصلة <i class="fas fa-arrow-left"></i>
+            </button>
+          </div>
+
+          <div class="card" style="display: flex; align-items: center; justify-content: space-between; padding: 18px 22px;">
+            <div>
+              <h4 style="color: var(--accent-gold-light); margin-bottom: 4px; font-size: 1.05rem;">
+                <i class="fas fa-volume-high"></i> تخصيص الأذان والموقع
+              </h4>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">اختيار المؤذن، التنبيه الصوتي التلقائي، وتحديد الموقع بالـ GPS</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="app.switchTab('settings')">
+              الإعدادات <i class="fas fa-sliders"></i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 1.1 قسم اتجاه القبلة المشرفة المخصص (Dedicated Section: Qibla Compass) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-qibla">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-kaaba"></i> بوصلة اتجاه القبلة المشرفة</h2>
+            <p>﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾ - تحديد دقيق لاتجاه الكعبة المشرفة من أي بقعة في العالم مع دعم حساس البوصلة والـ GPS التفاعلي.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- بوصلة القبلة التفاعلية الفخمة -->
+          <div class="card qibla-main-card" style="text-align: center; padding: 32px 20px;">
+            <div class="compass-container" id="qibla-compass-box" style="margin: 0 auto 24px auto;">
+              <div class="compass-dial" id="qibla-compass-dial">
+                <span class="compass-mark-n">N</span>
+                <span class="compass-mark-e">E</span>
+                <span class="compass-mark-s">S</span>
+                <span class="compass-mark-w">W</span>
+                <div class="compass-kaaba-badge" id="compass-kaaba-badge" title="الكعبة المشرفة">
+                  <i class="fas fa-kaaba"></i>
+                </div>
+              </div>
+              <div class="compass-needle" id="qibla-needle"></div>
+              <div class="compass-center-dot"></div>
+            </div>
+
+            <div class="qibla-degree" id="qibla-degree-val" style="font-size: 3rem; margin-bottom: 4px;">136°</div>
+            <div style="font-size: 1.1rem; color: var(--accent-gold-light); font-weight: 700; margin-bottom: 16px;" id="qibla-cardinal-direction">
+              الجنوب الشرقي ↘️
+            </div>
+
+            <!-- أزرار التحكم بحساس البوصلة والـ GPS -->
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="btn-qibla-auto-gps">
+                <i class="fas fa-location-crosshairs"></i> تحديد موقعي بالـ GPS 📍
+              </button>
+              <button class="btn btn-secondary" id="btn-enable-qibla-sensor">
+                <i class="fas fa-compass"></i> تفعيل حساس الهاتف
+              </button>
+              <button class="btn btn-secondary" onclick="app.switchTab('settings')">
+                <i class="fas fa-gear"></i> إعدادات المواقيت
+              </button>
+            </div>
+
+            <div id="qibla-sensor-status" style="margin-top: 14px; font-size: 0.85rem; color: var(--text-muted);">
+              <i class="fas fa-info-circle"></i> ضع الهاتف على سطح مستوٍ وقم بتدويره نحو السهم الذهبي
+            </div>
+          </div>
+
+          <!-- إحصائيات ومعلومات القبلة والمدن السريعة -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- بطاقات الإحصائيات -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="card" style="padding: 16px; text-align: center;">
+                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">المسافة المباشرة إلى مكة</span>
+                <strong style="color: var(--accent-gold-light); font-size: 1.3rem;" id="qibla-distance-val">1,280 كم</strong>
+              </div>
+              <div class="card" style="padding: 16px; text-align: center;">
+                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">موقعك المعتمد</span>
+                <strong style="color: var(--text-primary); font-size: 1.1rem;" id="qibla-location-name">القاهرة، مصر</strong>
+              </div>
+            </div>
+
+            <!-- اختيار مدينة سريعة للاختبار -->
+            <div class="card" style="padding: 18px;">
+              <h4 style="color: var(--accent-gold-light); font-size: 1rem; margin-bottom: 12px;">
+                <i class="fas fa-city"></i> تحديد القبلة لمدن وعواصم إسلامية
+              </h4>
+              <div class="quick-cities-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px;">
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('مكة المكرمة', 21.4225, 39.8262)">مكة المكرمة</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('المدينة المنورة', 24.4672, 39.6111)">المدينة المنورة</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('القاهرة', 30.0444, 31.2357)">القاهرة</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('القدس الشريف', 31.7683, 35.2137)">القدس الشريف</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('الرياض', 24.7136, 46.6753)">الرياض</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('الإسكندرية', 31.2001, 29.9187)">الإسكندرية</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('دبي', 25.2048, 55.2708)">دبي</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('إسطنبول', 41.0082, 28.9784)">إسطنبول</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('الدار البيضاء', 33.5731, -7.5898)">الدار البيضاء</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('عَمّان', 31.9539, 35.9106)">عَمّان</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('بغداد', 33.3152, 44.3661)">بغداد</button>
+                <button class="btn btn-secondary btn-sm" onclick="app.setQuickCity('لندن', 51.5074, -0.1278)">لندن</button>
+              </div>
+            </div>
+
+            <!-- إرشادات دقة القبلة -->
+            <div class="card" style="padding: 16px; background: rgba(223, 177, 91, 0.05); border-color: rgba(223, 177, 91, 0.2);">
+              <h4 style="color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 8px;">
+                <i class="fas fa-lightbulb"></i> إرشادات لضبط دقة البوصلة:
+              </h4>
+              <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-right: 18px; line-height: 1.7; margin: 0;">
+                <li>ابتعد عن الأجهزة الإلكترونية والمعادن والمغناطيس لضمان دقة الحساس.</li>
+                <li>قم بمعايرة بوصلة الهاتف بتحريكه في الهواء على شكل الرقم (8) بالإنجليزية.</li>
+                <li>السهم الذهبي المضيء يُشير إلى اتجاه الكعبة المشرفة مباشرة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 2. قسم القرآن الكريم والمصحف (Section: Quran) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-quran">
+        <!-- شاشة قائمة السور -->
+        <div id="surahs-list-view">
+          <div class="section-banner">
+            <div class="banner-content">
+              <h2><i class="fas fa-book-quran"></i> القرآن الكريم</h2>
+              <p>تلاوة مباركة بالرسم العثماني، مع إمكانية الاستماع بأصوات كبار القراء، والتفسير الميسر، والبحث السريع.</p>
+            </div>
+            <div class="banner-actions">
+              <button class="btn btn-primary" onclick="const last = storage.getLastRead(); app.openSurah(last.surahId);">
+                <i class="fas fa-bookmark"></i>
+                <span>متابعة القراءة: سورة <strong id="last-read-name">الفاتحة</strong></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- شريط الفلاتر واختيار الشيخ والبحث -->
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px;">
+            <div class="filter-tabs" style="margin-bottom: 0;">
+              <div class="filter-tab quran-filter-pill active" data-filter="all">جميع السور (114)</div>
+              <div class="filter-tab quran-filter-pill" data-filter="مكية">السور المكية (86)</div>
+              <div class="filter-tab quran-filter-pill" data-filter="مدنية">السور المدنية (28)</div>
+            </div>
+
+            <!-- قائمة اختيار الشيخ المعتمد -->
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border-color); padding: 4px 12px; border-radius: var(--radius-md);">
+              <i class="fas fa-microphone-lines" style="color: var(--accent-gold); font-size: 1rem;"></i>
+              <label for="quran-main-reciter-select" style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; margin: 0;">الشيخ:</label>
+              <select class="input-control" id="quran-main-reciter-select" style="height: 36px; padding: 4px 10px; font-size: 0.9rem; min-width: 190px; border: 1px solid rgba(223, 177, 91, 0.25); background: #0b1a14; color: #f3d082; font-weight: 700; cursor: pointer;">
+                <!-- يتم تعبئتها تلقائياً من JS -->
+              </select>
+            </div>
+
+            <div style="flex: 1; min-width: 220px;">
+              <input type="text" class="input-control" id="quran-search-input" placeholder="ابحث عن سورة بالاسم..." style="width: 100%;">
+            </div>
+          </div>
+
+          <!-- شبكة السور -->
+          <div class="grid-3" id="surahs-grid">
+            <!-- يتم التوليد ديناميكياً من JS -->
+          </div>
+        </div>
+
+        <!-- شاشة قراءة المصحف (Mushaf View) -->
+        <div id="mushaf-reader-view" style="display: none;">
+          <div class="mushaf-container">
+            <div class="mushaf-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <button class="btn btn-secondary" onclick="app.closeMushafView()">
+                <i class="fas fa-arrow-right"></i> العودة لفهرس السور
+              </button>
+
+              <!-- اختيار الشيخ داخل شاشة المصحف -->
+              <div style="display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border-color); padding: 4px 10px; border-radius: var(--radius-md);">
+                <i class="fas fa-microphone-lines" style="color: var(--accent-gold);"></i>
+                <label for="mushaf-reciter-select" style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">القارئ:</label>
+                <select class="input-control" id="mushaf-reciter-select" style="height: 32px; padding: 2px 8px; font-size: 0.85rem; border: 1px solid rgba(223, 177, 91, 0.25); background: #0b1a14; color: #f3d082; font-weight: 600; cursor: pointer;">
+                  <!-- يتم تعبئتها من JS -->
+                </select>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="btn btn-secondary btn-icon" id="font-zoom-out" title="تصغير الخط"><i class="fas fa-minus"></i></button>
+                <button class="btn btn-secondary btn-icon" id="font-zoom-in" title="تكبير الخط"><i class="fas fa-plus"></i></button>
+                <button class="btn btn-primary" onclick="app.playSurahAudio(quranEngine.currentSurah.id, quranEngine.currentSurah.name)">
+                  <i class="fas fa-play"></i> استماع للسورة كاملة
+                </button>
+              </div>
+            </div>
+
+            <div class="surah-banner-frame">
+              <div class="surah-banner-title" id="mushaf-surah-title">سورة الفاتحة</div>
+            </div>
+
+            <div class="bismillah-text" id="mushaf-bismillah">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <div id="mushaf-loading" style="display: none; text-align: center; padding: 40px;">
+              <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--accent-gold);"></i>
+              <p style="margin-top: 10px; color: var(--text-muted);">جاري تحميل السورة الكريمة...</p>
+            </div>
+
+            <div class="mushaf-text-flow" id="mushaf-text-container">
+              <!-- نص الآيات الكريم بالرسم العثماني -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 3. قسم حصن المسلم والأذكار (Section: Azkar) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-azkar">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-hands-praying"></i> أذكار حصن المسلم</h2>
+            <p>أذكار الصباح والمساء، أذكار النوم، الأدعية القرآنية والنبوية مع عداد تسبيح تفاعلي واهتزاز ولمس.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-secondary" onclick="app.resetCurrentAzkar(azkarEngine.currentCategory)">
+              <i class="fas fa-rotate-left"></i> إعادة ضبط العداد
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="azkar-categories-bar">
+          <!-- فئات الأذكار -->
+        </div>
+
+        <div class="grid-2" id="azkar-items-container">
+          <!-- بطاقات الأذكار -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 4. قسم السبحة الإلكترونية (Section: Digital Sebha) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-sebha">
+        <div class="sebha-hero">
+          <h2 style="color: var(--accent-gold-light); font-size: 1.6rem; margin-bottom: 8px;">
+            <i class="fas fa-circle-dot"></i> المسبحة الإلكترونية المطورة
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            استشعر السكينة بالتسبيح وذكر الله مع العداد اللمسي التفاعلي وحفظ الإحصائيات تلقائياً.
+          </p>
+
+          <!-- اختيار الذكر -->
+          <div style="margin-top: 20px; width: 100%; max-width: 360px;">
+            <select class="input-control" id="sebha-zikr-select" style="width: 100%; text-align: center; font-weight: 700;">
+              <!-- خيارات الأذكار -->
+            </select>
+          </div>
+
+          <div style="margin-top: 14px; font-size: 1.3rem; font-family: var(--font-quran); color: var(--accent-gold-light);" id="sebha-active-text">
+            سُبْحَانَ اللَّهِ
+          </div>
+
+          <!-- زر التسبيح الدائري الضخم -->
+          <div class="sebha-display" id="sebha-dial-btn">
+            <div class="sebha-count-number" id="sebha-current-count">0</div>
+            <div class="sebha-target-badge">الهدف: <span id="sebha-target-num">33</span></div>
+          </div>
+
+          <!-- إحصائيات التسبيح -->
+          <div style="display: flex; gap: 20px; margin-bottom: 24px;">
+            <div class="card" style="padding: 12px 24px; text-align: center;">
+              <div style="font-size: 0.8rem; color: var(--text-muted);">الدورات المكتملة</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent-gold);" id="sebha-rounds-count">0</div>
+            </div>
+            <div class="card" style="padding: 12px 24px; text-align: center;">
+              <div style="font-size: 0.8rem; color: var(--text-muted);">إجمالي التسبيحات</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent-green);" id="sebha-total-count">0</div>
+            </div>
+          </div>
+
+          <!-- أدوات التحكم والهدف -->
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+            <select class="input-control" id="sebha-target-select" style="padding: 8px 16px;">
+              <option value="33">الهدف: 33 تسبيحة</option>
+              <option value="100">الهدف: 100 تسبيحة</option>
+              <option value="1000">الهدف: 1000 تسبيحة</option>
+              <option value="0">عداد حر مفتوح</option>
+            </select>
+
+            <button class="btn btn-secondary" id="sebha-reset-btn">
+              <i class="fas fa-rotate-left"></i> تصفير الدورة
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 5. قسم الأحاديث النبوية (Section: Hadith) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-hadith">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-scroll"></i> الأربعون النووية</h2>
+            <p>أحاديث الإمام النووي الجامعة لأصول وقواعد الدين الإسلامي كاملة مع الشرح والفوائد المستنبطة.</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <input type="text" class="input-control" id="hadith-search-input" placeholder="ابحث في نص الحديث، الراوي، أو الشرح..." style="width: 100%;">
+        </div>
+
+        <div id="hadith-list-container">
+          <!-- يتم التوليد ديناميكياً -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 6. قسم إذاعات القرآن والبث الحي (Section: Radios & Live TV) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-radios">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-radio"></i> إذاعات القرآن الكريم والبث المباشر</h2>
+            <p>استمع لأكثر من 40 إذاعة إسلامية وقرآنية على مدار الساعة، وشاهد البث المباشر للحرم المكي والنبوي الشريف.</p>
+          </div>
+        </div>
+
+        <div class="filter-tabs">
+          <div class="filter-tab radio-filter-pill active" data-filter="all">جميع الإذاعات</div>
+          <div class="filter-tab radio-filter-pill" data-filter="قراء">إذاعات كبار القراء</div>
+          <div class="filter-tab radio-filter-pill" data-filter="عامة">الإذاعات الرسمية</div>
+          <div class="filter-tab radio-filter-pill" data-filter="تفسير">التفسير والدروس</div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <input type="text" class="input-control" id="radio-search-input" placeholder="ابحث عن إذاعة أو قارئ..." style="width: 100%;">
+        </div>
+
+        <h3 style="color: var(--accent-gold-light); margin: 24px 0 16px 0; font-size: 1.2rem;">
+          <i class="fas fa-radio" style="margin-left: 8px;"></i> الإذاعات المباشرة
+        </h3>
+        <div class="grid-2" id="radios-grid">
+          <!-- شبكة الإذاعات -->
+        </div>
+
+        <h3 style="color: var(--accent-gold-light); margin: 36px 0 16px 0; font-size: 1.2rem;">
+          <i class="fas fa-tv"></i> البث التلفزيوني المباشر للحرمين الشريفين
+        </h3>
+        <div class="grid-2" id="live-tv-container">
+          <!-- قنوات البث الحي -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 7. قسم أسماء الله الحسنى (Section: Asmaa Allah) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-asmaa">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-kaaba"></i> أسماء الله الحسنى</h2>
+            <p>﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا﴾ - الـ 99 اسماً كاملة مع معانيها ودلالاتها الإيمانية.</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <input type="text" class="input-control" id="asma-search-input" placeholder="ابحث عن اسم من أسماء الله الحسنى أو في معانيه..." style="width: 100%;">
+        </div>
+
+        <div class="grid-4" id="asma-grid-container">
+          <!-- شبكة أسماء الله الحسنى -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 8. قسم حاسبة الزكاة (Section: Zakat Calculator) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-zakat">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-hand-holding-dollar"></i> حاسبة الزكاة الشرعية الذكية</h2>
+            <p>احسب مقدار زكاة مالك، الذهب، الفضة، والأنشطة التجارية بدقة شرعية تامة مع احتساب النصاب الفوري.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- استمارة المدخلات -->
+          <div class="card zakat-form-grid">
+            <div class="input-group">
+              <label><i class="fas fa-money-bill-wave"></i> الأموال النقدية والودائع البنكية</label>
+              <input type="number" class="input-control" id="zakat-cash" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-ring"></i> الذهب عيار 24 (جرام)</label>
+              <input type="number" class="input-control" id="zakat-gold-24" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-ring"></i> الذهب عيار 21 (جرام)</label>
+              <input type="number" class="input-control" id="zakat-gold-21" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-ring"></i> الذهب عيار 18 (جرام)</label>
+              <input type="number" class="input-control" id="zakat-gold-18" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-coins"></i> الفضة والسبائك (جرام)</label>
+              <input type="number" class="input-control" id="zakat-silver" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-store"></i> عروض التجارة والأسهم الاستثمارية</label>
+              <input type="number" class="input-control" id="zakat-trade" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-handshake"></i> ديون لك مرجوة السداد</label>
+              <input type="number" class="input-control" id="zakat-owed-to-you" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group">
+              <label><i class="fas fa-file-invoice-dollar"></i> ديون عليك واجبة السداد فوراً (تُخصم)</label>
+              <input type="number" class="input-control" id="zakat-debts" placeholder="0" min="0">
+            </div>
+
+            <div class="input-group" style="grid-column: 1 / -1;">
+              <label><i class="fas fa-coins" style="color: var(--accent-gold);"></i> سعر جرام الذهب عيار 24 حالياً (بالعملة المحلية)</label>
+              <input type="number" class="input-control" id="zakat-gold-price" value="3500">
+            </div>
+          </div>
+
+          <!-- بطاقة النتائج والنصاب -->
+          <div class="zakat-result-card">
+            <h3 style="color: var(--accent-gold-light); font-size: 1.3rem;">
+              <i class="fas fa-calculator"></i> ملخص حساب الزكاة
+            </h3>
+
+            <div style="margin: 20px 0;">
+              <span id="zakat-status-badge" class="offline-badge">
+                <i class="fas fa-info-circle"></i> جاري فحص النصاب...
+              </span>
+            </div>
+
+            <div style="margin-bottom: 24px;">
+              <div style="font-size: 0.9rem; color: var(--text-muted);">إجمالي الزكاة الواجب إخراجها (2.5%)</div>
+              <div class="zakat-due-amount" id="zakat-total-due">0.00</div>
+            </div>
+
+            <div style="border-top: 1px dashed var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                <span style="color: var(--text-muted);">صافي الوعاء الزكوي الخاضع للزكاة:</span>
+                <strong id="zakat-net-wealth">0 ج.م</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                <span style="color: var(--text-muted);">قيمة النصاب الشرعي (85 جرام ذهب 24):</span>
+                <strong id="zakat-nisab-val">297,500 ج.م</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 9. قسم الأسماء الإسلامية (Section: Islamic Names) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-names">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-users"></i> معجم الأسماء الإسلامية</h2>
+            <p>دليل أسماء المواليد (ذكور وإناث) مع المعاني اللغوية والأصل والبركة في التسمية.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px;">
+          <div class="filter-tabs" style="margin-bottom: 0;">
+            <div class="filter-tab names-gender-pill active" data-gender="all">جميع الأسماء</div>
+            <div class="filter-tab names-gender-pill" data-gender="boy">أسماء أولاد 👦</div>
+            <div class="filter-tab names-gender-pill" data-gender="girl">أسماء بنات 👧</div>
+          </div>
+
+          <div style="flex: 1; min-width: 240px;">
+            <input type="text" class="input-control" id="names-search-input" placeholder="ابحث عن اسم بالمعنى أو الأصل..." style="width: 100%;">
+          </div>
+        </div>
+
+        <div class="grid-3" id="islamic-names-grid">
+          <!-- شبكة الأسماء -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 10. قسم التقويم والمناسبات (Section: Calendar & Events) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-calendar">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-calendar-days"></i> التقويم الهجري والمناسبات الإسلامية</h2>
+            <p>الأشهر الهجرية وأسباب تسميتها، وأبرز المناسبات الدينية والأيام المباركة على مدار العام.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 16px; font-size: 1.2rem;">
+              <i class="fas fa-star-and-crescent"></i> أبرز المناسبات الإسلامية
+            </h3>
+            <div id="islamic-events-list">
+              <!-- مناسبات السنة -->
+            </div>
+          </div>
+
+          <div>
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 16px; font-size: 1.2rem;">
+              <i class="fas fa-moon"></i> الأشهر الهجرية الاثنا عشر
+            </h3>
+            <div class="grid-2" id="hijri-months-list">
+              <!-- شهور السنة -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 11. قسم الفواصل والمحفوظات (Section: Bookmarks) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-bookmarks">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-bookmark"></i> الفواصل والعلامات المرجعية</h2>
+            <p>الآيات والسور المحفوظة لتسهيل العودة إليها واستكمال الختمة.</p>
+          </div>
+        </div>
+
+        <div id="bookmarks-list-container">
+          <!-- قائمة الفواصل -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 12. قسم الإعدادات (Section: Settings) -->
+      <!-- ===================================================================== -->
+      <section class="page-section" id="section-settings">
+        <div class="section-banner">
+          <div class="banner-content">
+            <h2><i class="fas fa-gear"></i> إعدادات التطبيق والأذان والموقع</h2>
+            <p>تخصيص صوت الأذان، التنبيهات التلقائية، الموقع الجغرافي والـ GPS، طريقة الحساب الفلكي، والقارئ الافتراضي.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-primary" id="btn-save-all-settings">
+              <i class="fas fa-check"></i> حفظ وتطبيق كافة الإعدادات
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- 1. إعدادات صوت الأذان والتنبيهات -->
+          <div class="card">
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 18px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-volume-high"></i> صوت الأذان والتنبيهات
+            </h3>
+
+            <div class="input-group" style="margin-bottom: 14px;">
+              <label>اختر صوت المؤذن المعتمد</label>
+              <select class="input-control" id="prayer-setting-adhan-voice">
+                <option value="madinah">أذان المسجد النبوي الشريف (المدينة المنورة)</option>
+                <option value="makkah">أذان المسجد الحرام (مكة المكرمة)</option>
+                <option value="aqsa">أذان المسجد الأقصى المبارك (القدس الشريف)</option>
+                <option value="abdulbasit">أذان الشيخ عبد الباسط عبد الصمد (مصر)</option>
+                <option value="egypt_cairo">أذان القاهرة ومصر (تلاوة خاشعة)</option>
+                <option value="shuaisha">أذان مصر (الشيخ أبو العينين شعيشع)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+              <button class="btn btn-secondary" id="btn-preview-adhan" style="flex: 1;">
+                <i class="fas fa-play"></i> <span>تجربة واستماع للأذان</span>
+              </button>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label class="checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.95rem; color: var(--text-primary);">
+                <input type="checkbox" id="prayer-setting-adhan-enabled" style="accent-color: var(--accent-gold); width: 18px; height: 18px;">
+                <span>تشغيل الأذان الصوتي تلقائياً عند موعد الصلاة 🔊</span>
+              </label>
+            </div>
+
+            <!-- زر تفعيل إشعارات المتصفح -->
+            <div style="margin-bottom: 16px;">
+              <button class="btn btn-secondary btn-sm" id="btn-enable-browser-notifications" style="width: 100%; justify-content: center;">
+                <i class="fas fa-bell"></i> <span>تفعيل إشعارات سطح المكتب (Desktop Notifications)</span>
+              </button>
+            </div>
+
+            <!-- تفعيل الأذان لكل صلاة -->
+            <div style="background: rgba(0,0,0,0.2); padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <span style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 8px;">تفعيل التنبيه للصلوات الفردية:</span>
+              <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="adhan-check-fajr" checked style="accent-color: var(--accent-gold);"> الفجر
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="adhan-check-dhuhr" checked style="accent-color: var(--accent-gold);"> الظهر
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="adhan-check-asr" checked style="accent-color: var(--accent-gold);"> العصر
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="adhan-check-maghrib" checked style="accent-color: var(--accent-gold);"> المغرب
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="adhan-check-isha" checked style="accent-color: var(--accent-gold);"> العشاء
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. الموقع الجغرافي وحساب المواقيت والـ GPS -->
+          <div class="card">
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 18px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-location-crosshairs"></i> الموقع الجغرافي وحساب المواقيت
+            </h3>
+
+            <!-- زر تحديد بالـ GPS مع التحديد التلقائي بالـ IP -->
+            <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+              <button class="btn btn-primary" id="setting-auto-gps" style="flex: 1;">
+                <i class="fas fa-location-arrow"></i> تحديد موقعي بالـ GPS تلقائياً 📍
+              </button>
+            </div>
+
+            <!-- قائمة المدن والمحافظات الجاهزة للاختيار السريع -->
+            <div class="input-group" style="margin-bottom: 12px;">
+              <label><i class="fas fa-city" style="color: var(--accent-gold);"></i> اختر محافظتك أو مدينتك (تحديد سريع):</label>
+              <select class="input-control" id="setting-city-preset">
+                <option value="">-- اختر من قائمة المحافظات والمدن --</option>
+                <optgroup label="🇪🇬 محافظات جمهورية مصر العربية">
+                  <option value="cairo">القاهرة</option>
+                  <option value="alexandria">الإسكندرية</option>
+                  <option value="giza">الجيزة</option>
+                  <option value="qalyubia">القليوبية (بنها)</option>
+                  <option value="dakahlia">الدقهلية (المنصورة)</option>
+                  <option value="gharbia">الغربية (طنطا)</option>
+                  <option value="sharqia">الشرقية (الزقازيق)</option>
+                  <option value="monufia">المنوفية (شبين الكوم)</option>
+                  <option value="beheira">البحيرة (دمنهور)</option>
+                  <option value="kafr_el_sheikh">كفر الشيخ</option>
+                  <option value="damietta">دمياط</option>
+                  <option value="port_said">بورسعيد</option>
+                  <option value="ismailia">الإسماعيلية</option>
+                  <option value="suez">السويس</option>
+                  <option value="fayoum">الفيوم</option>
+                  <option value="beni_suef">بني سويف</option>
+                  <option value="minya">المنيا</option>
+                  <option value="asyut">أسيوط</option>
+                  <option value="sohag">سوهاج</option>
+                  <option value="qena">قنا</option>
+                  <option value="luxor">الأقصر</option>
+                  <option value="aswan">أسوان</option>
+                  <option value="hurghada">البحر الأحمر (الغردقة)</option>
+                  <option value="sharm">جنوب سيناء (شرم الشيخ)</option>
+                  <option value="arish">شمال سيناء (العريش)</option>
+                  <option value="matrouh">مطروح</option>
+                  <option value="kharga">الوادي الجديد (الخارجة)</option>
+                </optgroup>
+                <optgroup label="🕌 عواصم ومدن إسلامية وعربية">
+                  <option value="makkah">مكة المكرمة</option>
+                  <option value="madinah">المدينة المنورة</option>
+                  <option value="riyadh">الرياض</option>
+                  <option value="jeddah">جدة</option>
+                  <option value="jerusalem">القدس الشريف</option>
+                  <option value="gaza">غزة</option>
+                  <option value="dubai">دبي</option>
+                  <option value="abu_dhabi">أبوظبي</option>
+                  <option value="doha">الدوحة</option>
+                  <option value="kuwait_city">الكويت</option>
+                  <option value="manama">المنامة</option>
+                  <option value="muscat">مسقط</option>
+                  <option value="amman">عَمّان</option>
+                  <option value="beirut">بيروت</option>
+                  <option value="damascus">دمشق</option>
+                  <option value="baghdad">بغداد</option>
+                  <option value="tripoli">طرابلس</option>
+                  <option value="tunis">تونس</option>
+                  <option value="algiers">الجزائر</option>
+                  <option value="rabat">الرباط</option>
+                  <option value="casablanca">الدار البيضاء</option>
+                  <option value="khartoum">الخرطوم</option>
+                  <option value="istanbul">إسطنبول</option>
+                  <option value="london">لندن</option>
+                  <option value="paris">باريس</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 12px;">
+              <label>اسم المدينة المعتمد</label>
+              <input type="text" class="input-control" id="setting-city-name" value="القاهرة، مصر">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+              <div class="input-group">
+                <label>خط العرض (Latitude)</label>
+                <input type="number" step="0.0001" class="input-control" id="setting-lat" value="30.0444">
+              </div>
+              <div class="input-group">
+                <label>خط الطول (Longitude)</label>
+                <input type="number" step="0.0001" class="input-control" id="setting-lng" value="31.2357">
+              </div>
+            </div>
+
+            <!-- خيار التوقيت الصيفي وتنسيق الوقت 12 ساعة -->
+            <div style="background: rgba(0,0,0,0.2); padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 14px;">
+              <div style="margin-bottom: 10px;">
+                <label class="checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.92rem; color: var(--accent-gold-light);">
+                  <input type="checkbox" id="setting-daylight-saving" style="accent-color: var(--accent-gold); width: 18px; height: 18px;">
+                  <span><strong>تفعيل التوقيت الصيفي (+1 ساعة)</strong> ☀️</span>
+                </label>
+                <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-right: 28px;">يتم تقديم مواقيت الصلاة ساعة واحدة تلقائياً</span>
+              </div>
+
+              <div class="input-group" style="margin: 0;">
+                <label style="font-size: 0.85rem; margin-bottom: 4px;">تنسيق عرض الوقت</label>
+                <select class="input-control" id="setting-time-format" style="height: 36px; font-size: 0.88rem;">
+                  <option value="12h">نظام 12 ساعة (04:30 ص / 01:15 م) 🕒</option>
+                  <option value="24h">نظام 24 ساعة (04:30 / 13:15) ⏱️</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 12px;">
+              <label>طريقة الحساب الفلكي المعتمدة</label>
+              <select class="input-control" id="setting-prayer-method">
+                <option value="Egypt">الهيئة المصرية العامة للمساحة</option>
+                <option value="Makkah">أم القرى (مكة المكرمة)</option>
+                <option value="MWL">رابطة العالم الإسلامي</option>
+                <option value="Karachi">جامعة العلوم الإسلامية بكراتشي</option>
+                <option value="ISNA">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
+                <option value="Gulf">دول الخليج العربي</option>
+                <option value="Tehran">معهد ليفا بطهران</option>
+              </select>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 14px;">
+              <label>المذهب الفقهي لصلاة العصر</label>
+              <select class="input-control" id="prayer-setting-asr-method">
+                <option value="1">الجمهور (الشافعي، المالكي، الحنبلي - مثل الظل)</option>
+                <option value="2">المذهب الحنفي (مثلا الظل)</option>
+              </select>
+            </div>
+
+            <!-- تعديل الدقائق يدوياً -->
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+                <i class="fas fa-clock-rotate-left"></i> تقديم / تأخير الدقائق (+/- دقائق يدوياً):
+              </label>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">الفجر</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-fajr" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">الشروق</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-sunrise" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">الظهر</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-dhuhr" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">العصر</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-asr" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">المغرب</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-maghrib" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 6px; border-radius: var(--radius-sm); text-align: center;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">العشاء</span>
+                  <input type="number" class="input-control prayer-offset-input" id="offset-isha" value="0" min="-60" max="60" style="padding: 2px; text-align: center; height: 28px; font-size: 0.85rem;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. المظهر والتفضيلات العامة -->
+          <div class="card">
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 18px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-palette"></i> المظهر وتفضيلات التلاوة
+            </h3>
+
+            <div class="input-group" style="margin-bottom: 16px;">
+              <label>القارئ الافتراضي لتلاوة القرآن</label>
+              <select class="input-control" id="setting-default-reciter">
+                <!-- قراء القرآن -->
+              </select>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 16px;">
+              <label>المظهر والثيم البصري</label>
+              <select class="input-control" id="setting-theme">
+                <option value="dark">الزمردي الليلي (Dark Emerald)</option>
+                <option value="royal">الملكي الليلي (Royal Midnight)</option>
+                <option value="light">الأنيق الفاتح (Light Elegant)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. إدارة الذاكرة والبيانات -->
+          <div class="card">
+            <h3 style="color: var(--accent-gold-light); margin-bottom: 18px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-database"></i> إدارة الذاكرة والبيانات
+            </h3>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+              يتم حفظ التفضيلات ومواقيت الصلاة محلياً ليعمل التطبيق بدون الحاجة للإنترنت بشكل دائم.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button class="btn btn-secondary" id="setting-clear-cache" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3); justify-content: center;">
+                <i class="fas fa-trash-can"></i> تفريغ الذاكرة المؤقتة وإعادة ضبط المصنع
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي للموبايل (Mobile Bottom Navigation) -->
+    <nav class="mobile-bottom-nav">
+      <a class="mobile-nav-item active" data-tab="prayer">
+        <i class="fas fa-clock"></i>
+        <span>الصلاة</span>
+      </a>
+      <a class="mobile-nav-item" data-tab="qibla">
+        <i class="fas fa-kaaba"></i>
+        <span>القبلة</span>
+      </a>
+      <a class="mobile-nav-item" data-tab="quran">
+        <i class="fas fa-book-quran"></i>
+        <span>القرآن</span>
+      </a>
+      <a class="mobile-nav-item" data-tab="azkar">
+        <i class="fas fa-hands-praying"></i>
+        <span>الأذكار</span>
+      </a>
+      <a class="mobile-nav-item" data-tab="radios">
+        <i class="fas fa-radio"></i>
+        <span>الإذاعات</span>
+      </a>
+      <a class="mobile-nav-item" data-tab="settings">
+        <i class="fas fa-gear"></i>
+        <span>الإعدادات</span>
+      </a>
+    </nav>
+
+    <!-- المشغل الصوتي الموحد العائم (Global Audio Player) -->
+    <div class="global-audio-player" id="global-audio-player">
+      <div class="player-inner">
+        <!-- معلومات المقطع الصوتي الحالي -->
+        <div class="player-track-info">
+          <div class="player-artwork">
+            <i class="fas fa-book-quran" id="player-icon"></i>
+          </div>
+          <div class="player-titles">
+            <div class="player-title" id="player-title">مشغل القرآن الكريم</div>
+            <div class="player-subtitle" id="player-subtitle">الشيخ مشاري راشد العفاسي</div>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم وشريط التقدم -->
+        <div class="player-center">
+          <div class="player-controls">
+            <button class="player-btn" title="السابق" onclick="audioPlayer.prev()"><i class="fas fa-backward-step"></i></button>
+            <button class="player-btn player-btn-main" id="player-play-btn" title="تشغيل / إيقاف" onclick="audioPlayer.togglePlay()"><i class="fas fa-play"></i></button>
+            <button class="player-btn" title="التالي" onclick="audioPlayer.next()"><i class="fas fa-forward-step"></i></button>
+            <button class="player-btn" title="إيقاف نهائي" onclick="audioPlayer.hidePlayerBar()"><i class="fas fa-stop"></i></button>
+            <div class="equalizer-box">
+              <div class="equalizer-bar"></div>
+              <div class="equalizer-bar"></div>
+              <div class="equalizer-bar"></div>
+              <div class="equalizer-bar"></div>
+            </div>
+          </div>
+
+          <div class="player-progress-container">
+            <span class="player-time" id="player-current-time">00:00</span>
+            <div class="player-progress-bar" onclick="const rect = this.getBoundingClientRect(); const percent = ((event.clientX - rect.left) / rect.width) * 100; audioPlayer.seek(percent);">
+              <div class="player-progress-fill" id="player-progress-fill"></div>
+            </div>
+            <span class="player-time" id="player-duration">00:00</span>
+          </div>
+        </div>
+
+        <!-- التحكم بالصوت والإغلاق -->
+        <div class="player-right">
+          <div class="volume-container">
+            <i class="fas fa-volume-high" id="player-vol-icon" style="color: var(--text-muted); cursor: pointer;" onclick="audioPlayer.setVolume(audioPlayer.volume === 0 ? 1 : 0)"></i>
+            <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="1" oninput="audioPlayer.setVolume(this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة البحث الشاملة (Search Modal Overlay) -->
+    <div class="modal-overlay" id="global-search-modal">
+      <div class="modal-box" style="max-width: 650px;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 10px; width: 90%;">
+            <i class="fas fa-magnifying-glass" style="color: var(--accent-gold);"></i>
+            <input type="text" class="input-control" id="global-search-input" placeholder="ابحث في القرآن، الأحاديث، أو أسماء الله..." style="width: 100%; border: none; font-size: 1.1rem;">
+          </div>
+          <button class="modal-close-btn" onclick="app.closeModal('global-search-modal')"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div id="global-search-results" style="max-height: 400px; overflow-y: auto;">
+          <!-- نتائج البحث -->
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة خيارات الآية (Ayah Options Modal) -->
+    <div class="modal-overlay" id="ayah-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-book-open"></i> خيارات الآية الكريمة</h3>
+          <button class="modal-close-btn" onclick="app.closeModal('ayah-modal')"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div id="modal-ayah-text" style="font-family: var(--font-quran); font-size: 1.4rem; line-height: 2.2; margin-bottom: 20px; color: var(--text-primary); text-align: center;">
+          <!-- نص الآية -->
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <button class="btn btn-primary" id="modal-play-btn"><i class="fas fa-play"></i> استماع للآية</button>
+          <button class="btn btn-secondary" id="modal-tafsir-btn"><i class="fas fa-book-open-reader"></i> التفسير الميسر</button>
+          <button class="btn btn-secondary" id="modal-bookmark-btn"><i class="fas fa-bookmark"></i> حفظ في الفواصل</button>
+          <button class="btn btn-secondary" id="modal-copy-btn"><i class="fas fa-copy"></i> نسخ نص الآية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة التفسير (Tafsir Modal) -->
+    <div class="modal-overlay" id="tafsir-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-book-open-reader"></i> التفسير الميسر</h3>
+          <button class="modal-close-btn" onclick="app.closeModal('tafsir-modal')"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div id="tafsir-ayah-text" style="font-family: var(--font-quran); font-size: 1.25rem; margin-bottom: 16px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-md); border-right: 4px solid var(--accent-gold);">
+          <!-- نص الآية المفسرة -->
+        </div>
+        <div id="tafsir-content-text" style="font-size: 1rem; line-height: 1.8; color: var(--text-secondary);">
+          <!-- محتوى التفسير -->
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة شرح اسم من أسماء الله الحسنى (Asma Modal) -->
+    <div class="modal-overlay" id="asma-modal">
+      <div class="modal-box" style="text-align: center;">
+        <div class="modal-header">
+          <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-kaaba"></i> أسماء الله الحسنى</h3>
+          <button class="modal-close-btn" onclick="app.closeModal('asma-modal')"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div id="asma-modal-title" style="font-family: var(--font-quran); font-size: 3rem; font-weight: 800; color: var(--accent-gold-light); margin: 16px 0;">
+          <!-- الاسم -->
+        </div>
+        <div id="asma-modal-meaning" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-primary); margin-bottom: 24px;">
+          <!-- المعنى والشرح -->
+        </div>
+      </div>
+    </div>
+
+    <!-- حاوية الإشعارات (Toasts) -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- ملفات البيانات المسبقة للتخزين المحلي (Pre-bundled Offline Datasets) -->
+  <script src="data/quran-metadata.js"></script>
+  <script src="data/azkar-data.js"></script>
+  <script src="data/hadith-data.js"></script>
+  <script src="data/asma-allah.js"></script>
+  <script src="data/names-data.js"></script>
+  <script src="data/radio-data.js"></script>
+  <script src="data/events-data.js"></script>
+
+  <!-- محركات ووحدات التطبيق -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="js/prayer-times.js"></script>
+  <script src="js/quran.js"></script>
+  <script src="js/azkar.js"></script>
+  <script src="js/hadith.js"></script>
+  <script src="js/zakat.js"></script>
+  <script src="js/names.js"></script>
+  <script src="js/radio-tv.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

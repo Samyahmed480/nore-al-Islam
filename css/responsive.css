@@ -1,0 +1,260 @@
+/* ==========================================================================
+   نور الإسلام - التجاوب مع مختلف الشاشات والأجهزة (Responsive CSS)
+   ========================================================================== */
+
+/* Bottom Navigation Bar for Mobile */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(8, 22, 19, 0.98);
+  border-top: 1px solid var(--border-color);
+  padding: 6px 8px;
+  backdrop-filter: blur(24px);
+  z-index: 970;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.mobile-nav-item i {
+  font-size: 1.15rem;
+}
+
+.mobile-nav-item.active {
+  color: var(--accent-gold-light);
+}
+
+.mobile-nav-item.active i {
+  color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Large Tablets & Small Laptops (<= 1200px) */
+@media (max-width: 1200px) {
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .prayer-times-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets & Mobile Screens (<= 992px) */
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.mobile-open {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 2100;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+
+  #mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .main-content {
+    padding-bottom: 140px; /* Space for both mobile bottom nav and audio player */
+  }
+
+  .grid-3, .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .banner-actions {
+    width: 100%;
+  }
+
+  .banner-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .qibla-compass-card {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .zakat-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    padding: 0 14px;
+    height: 62px;
+  }
+
+  .search-trigger-btn {
+    min-width: unset;
+    padding: 8px 12px;
+  }
+
+  .search-trigger-btn kbd {
+    display: none;
+  }
+
+  .search-trigger-btn span {
+    font-size: 0.8rem;
+  }
+
+  .persistent-prayer-ticker {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+
+  .persistent-prayer-ticker #ticker-prayer-label span {
+    display: none;
+  }
+
+  .global-audio-player {
+    bottom: 60px; /* Sits cleanly above the 60px bottom nav */
+    padding: 8px 14px;
+    z-index: 960;
+  }
+
+  .player-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .player-right {
+    display: none; /* Hide volume slider on mobile for cleaner layout */
+  }
+
+  .player-track-info {
+    min-width: unset;
+    flex: 1;
+  }
+
+  .player-artwork {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .player-title {
+    max-width: 180px;
+    font-size: 0.85rem;
+  }
+
+  .player-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .player-controls {
+    gap: 10px;
+  }
+
+  .player-btn-main {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .equalizer-box {
+    display: none;
+  }
+}
+
+/* Small Mobile Screens (<= 576px) */
+@media (max-width: 576px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-times-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-section {
+    padding: 14px;
+  }
+
+  .section-banner {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+
+  .banner-content h2 {
+    font-size: 1.35rem;
+  }
+
+  .mushaf-container {
+    padding: 18px 14px;
+  }
+
+  .mushaf-text-flow {
+    font-size: 1.4rem;
+    line-height: 2.2;
+  }
+
+  .prayer-hero-card {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .countdown-box {
+    width: 100%;
+  }
+
+  .countdown-time {
+    font-size: 1.8rem;
+  }
+
+  .sebha-display {
+    width: 180px;
+    height: 180px;
+  }
+
+  .sebha-count-number {
+    font-size: 2.8rem;
+  }
+
+  .quran-reciter-selector-wrap, #quran-main-reciter-select {
+    width: 100%;
+  }
+}
