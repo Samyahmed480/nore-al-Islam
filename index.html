@@ -2,9 +2,17 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>نور الإسلام | البوابة الإسلامية الشاملة والمصحف الإلكتروني</title>
   <meta name="description" content="تطبيق نور الإسلام الشامل: القرآن الكريم بالرسم العثماني، التفسير، التلاوات الصوتية، مواقيت الصلاة الدقيقة، القبلة، الأذكار، الأحاديث، وإذاعات القرآن مع العمل بدون إنترنت Offline-First.">
+
+  <!-- Mobile & PWA Optimization Tags -->
+  <meta name="theme-color" content="#040c0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="نور الإسلام">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
 
   <!-- Google Fonts: Cairo, Amiri, Amiri Quran, Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +32,10 @@
   <!-- حاوية التطبيق الرئيسية -->
   <div class="app-container">
 
-    <!-- القائمة الجانبية (Sidebar) للشاشات الكبيرة -->
+    <!-- خلفية التظليل للسايدبار في الموبايل -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- القائمة الجانبية (Sidebar / Mobile Drawer) -->
     <aside class="sidebar" id="app-sidebar">
       <div class="sidebar-header">
         <div class="logo-box">
@@ -34,6 +45,9 @@
           <h1>نور الإسلام</h1>
           <p>البوابة الإسلامية الشاملة</p>
         </div>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" title="إغلاق القائمة">
+          <i class="fas fa-xmark"></i>
+        </button>
       </div>
 
       <ul class="nav-links">
@@ -137,7 +151,11 @@
           <button class="action-btn" id="mobile-menu-btn" title="القائمة الرئيسية">
             <i class="fas fa-bars"></i>
           </button>
-          <button class="search-trigger-btn" title="بحث سريع (Ctrl + K)">
+          <div class="mobile-app-brand">
+            <div class="brand-mini-logo"><i class="fas fa-mosque"></i></div>
+            <span>نور الإسلام</span>
+          </div>
+          <button class="search-trigger-btn" onclick="app.openModal('global-search-modal')" title="بحث سريع (Ctrl + K)">
             <i class="fas fa-magnifying-glass"></i>
             <span>بحث في القرآن والأحاديث...</span>
             <kbd>Ctrl K</kbd>
@@ -153,13 +171,19 @@
         </div>
 
         <div class="top-bar-right">
+          <button class="action-btn mobile-only-btn" id="mobile-search-btn" title="بحث سريع" onclick="app.openModal('global-search-modal')">
+            <i class="fas fa-magnifying-glass"></i>
+          </button>
           <button class="action-btn" title="الفواصل" onclick="app.switchTab('bookmarks')">
             <i class="fas fa-bookmark"></i>
           </button>
-          <button class="action-btn" title="المسبحة السريعة" onclick="app.switchTab('sebha')">
+          <button class="action-btn desktop-only-btn" title="المسبحة السريعة" onclick="app.switchTab('sebha')">
             <i class="fas fa-circle-dot"></i>
           </button>
-          <button class="action-btn" title="الإعدادات والأذان" onclick="app.switchTab('settings')">
+          <button class="action-btn" title="تغيير المظهر" onclick="const s = storage.getSettings(); const next = s.theme === 'dark' ? 'royal' : (s.theme === 'royal' ? 'light' : 'dark'); storage.saveSettings({theme: next}); app.applySavedTheme();">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="action-btn desktop-only-btn" title="الإعدادات والأذان" onclick="app.switchTab('settings')">
             <i class="fas fa-sliders"></i>
           </button>
         </div>
@@ -1057,7 +1081,7 @@
 
     </main>
 
-    <!-- شريط التنقل السفلي للموبايل (Mobile Bottom Navigation) -->
+    <!-- شريط التنقل السفلي للموبايل (Mobile Bottom Navigation Dock) -->
     <nav class="mobile-bottom-nav">
       <a class="mobile-nav-item active" data-tab="prayer">
         <i class="fas fa-clock"></i>
@@ -1075,13 +1099,14 @@
         <i class="fas fa-hands-praying"></i>
         <span>الأذكار</span>
       </a>
-      <a class="mobile-nav-item" data-tab="radios">
-        <i class="fas fa-radio"></i>
-        <span>الإذاعات</span>
+      <a class="mobile-nav-item" data-tab="sebha">
+        <i class="fas fa-circle-dot"></i>
+        <span>السبحة</span>
       </a>
-      <a class="mobile-nav-item" data-tab="settings">
-        <i class="fas fa-gear"></i>
-        <span>الإعدادات</span>
+      <a class="mobile-nav-item" id="mobile-more-btn">
+        <i class="fas fa-grid-2"></i>
+        <i class="fas fa-bars"></i>
+        <span>المزيد</span>
       </a>
     </nav>
 
@@ -1136,6 +1161,7 @@
     <!-- نافذة البحث الشاملة (Search Modal Overlay) -->
     <div class="modal-overlay" id="global-search-modal">
       <div class="modal-box" style="max-width: 650px;">
+        <div class="modal-drag-handle"></div>
         <div class="modal-header">
           <div style="display: flex; align-items: center; gap: 10px; width: 90%;">
             <i class="fas fa-magnifying-glass" style="color: var(--accent-gold);"></i>
@@ -1152,6 +1178,7 @@
     <!-- نافذة خيارات الآية (Ayah Options Modal) -->
     <div class="modal-overlay" id="ayah-modal">
       <div class="modal-box">
+        <div class="modal-drag-handle"></div>
         <div class="modal-header">
           <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-book-open"></i> خيارات الآية الكريمة</h3>
           <button class="modal-close-btn" onclick="app.closeModal('ayah-modal')"><i class="fas fa-xmark"></i></button>
@@ -1159,7 +1186,7 @@
         <div id="modal-ayah-text" style="font-family: var(--font-quran); font-size: 1.4rem; line-height: 2.2; margin-bottom: 20px; color: var(--text-primary); text-align: center;">
           <!-- نص الآية -->
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="modal-actions-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <button class="btn btn-primary" id="modal-play-btn"><i class="fas fa-play"></i> استماع للآية</button>
           <button class="btn btn-secondary" id="modal-tafsir-btn"><i class="fas fa-book-open-reader"></i> التفسير الميسر</button>
           <button class="btn btn-secondary" id="modal-bookmark-btn"><i class="fas fa-bookmark"></i> حفظ في الفواصل</button>
@@ -1171,6 +1198,7 @@
     <!-- نافذة التفسير (Tafsir Modal) -->
     <div class="modal-overlay" id="tafsir-modal">
       <div class="modal-box">
+        <div class="modal-drag-handle"></div>
         <div class="modal-header">
           <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-book-open-reader"></i> التفسير الميسر</h3>
           <button class="modal-close-btn" onclick="app.closeModal('tafsir-modal')"><i class="fas fa-xmark"></i></button>
@@ -1187,6 +1215,7 @@
     <!-- نافذة شرح اسم من أسماء الله الحسنى (Asma Modal) -->
     <div class="modal-overlay" id="asma-modal">
       <div class="modal-box" style="text-align: center;">
+        <div class="modal-drag-handle"></div>
         <div class="modal-header">
           <h3 style="color: var(--accent-gold-light); font-size: 1.15rem;"><i class="fas fa-kaaba"></i> أسماء الله الحسنى</h3>
           <button class="modal-close-btn" onclick="app.closeModal('asma-modal')"><i class="fas fa-xmark"></i></button>

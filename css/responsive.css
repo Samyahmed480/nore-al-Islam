@@ -1,42 +1,56 @@
 /* ==========================================================================
-   نور الإسلام - التجاوب مع مختلف الشاشات والأجهزة (Responsive CSS)
+   نور الإسلام - التجاوب الشامل مع مختلف الشاشات والهواتف (Responsive CSS)
+   دعم الهواتف الصغيرة، المتوسطة، الأجهزة اللوحية، والشاشات الكبيرة
    ========================================================================== */
 
-/* Bottom Navigation Bar for Mobile */
+/* --------------------------------------------------------------------------
+   1. شريط التنقل السفلي للهاتف (Mobile Glass Dock)
+   -------------------------------------------------------------------------- */
 .mobile-bottom-nav {
   display: none;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 60px;
-  background: rgba(8, 22, 19, 0.98);
+  height: calc(62px + var(--safe-bottom));
+  background: rgba(6, 16, 13, 0.96);
   border-top: 1px solid var(--border-color);
-  padding: 6px 8px;
-  backdrop-filter: blur(24px);
-  z-index: 970;
+  padding: 6px 10px calc(6px + var(--safe-bottom)) 10px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  z-index: 980;
   justify-content: space-around;
   align-items: center;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.6);
+  user-select: none;
 }
 
 .mobile-nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 4px 8px;
   border-radius: var(--radius-md);
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
+  min-width: 52px;
+  position: relative;
+  touch-action: manipulation;
 }
 
 .mobile-nav-item i {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.92);
 }
 
 .mobile-nav-item.active {
@@ -46,13 +60,23 @@
 .mobile-nav-item.active i {
   color: var(--accent-gold);
   transform: translateY(-2px);
+  filter: drop-shadow(0 2px 8px rgba(223, 177, 91, 0.5));
+}
+
+.mobile-nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  width: 16px;
+  height: 3px;
+  background: var(--accent-gold);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px var(--accent-gold);
 }
 
 /* --------------------------------------------------------------------------
-   Media Queries
+   2. استجابة الشاشات الكبيرة والمتوسطة (<= 1200px)
    -------------------------------------------------------------------------- */
-
-/* Large Tablets & Small Laptops (<= 1200px) */
 @media (max-width: 1200px) {
   .grid-4 {
     grid-template-columns: repeat(3, 1fr);
@@ -62,23 +86,34 @@
   }
 }
 
-/* Tablets & Mobile Screens (<= 992px) */
+/* --------------------------------------------------------------------------
+   3. وضع الأجهزة اللوحية والموبايل العام (<= 992px)
+   -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
+  /* تحويل السايدبار إلى Mobile Drawer مع سلاسة وحركة كاملة */
   .sidebar {
-    display: none;
-  }
-
-  .sidebar.mobile-open {
-    display: flex;
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 280px;
+    width: 290px;
+    max-width: 85vw;
     z-index: 2100;
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    transform: translateX(100%);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.85);
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
   }
 
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: flex !important;
+  }
+
+  /* إظهار شريط التنقل السفلي وزر القائمة */
   #mobile-menu-btn {
     display: flex !important;
   }
@@ -87,10 +122,44 @@
     display: flex;
   }
 
-  .main-content {
-    padding-bottom: 140px; /* Space for both mobile bottom nav and audio player */
+  .mobile-app-brand {
+    display: flex !important;
   }
 
+  .mobile-only-btn {
+    display: flex !important;
+  }
+
+  .desktop-only-btn {
+    display: none !important;
+  }
+
+  .search-trigger-btn {
+    display: none !important;
+  }
+
+  /* تعديل مسافات الصفحة لتناسب الشريط السفلي والمشغل */
+  .main-content {
+    padding-bottom: calc(140px + var(--safe-bottom));
+  }
+
+  .page-section {
+    padding: 18px 16px;
+  }
+
+  /* الشريط العلوي */
+  .top-bar {
+    padding: 0 14px;
+    height: 60px;
+  }
+
+  .persistent-prayer-ticker {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  /* ضبط أحجام الشبكات للتابلت */
   .grid-3, .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -98,8 +167,12 @@
   .section-banner {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
-    padding: 20px;
+    gap: 14px;
+    padding: 20px 18px;
+  }
+
+  .banner-content h2 {
+    font-size: 1.4rem;
   }
 
   .banner-actions {
@@ -107,85 +180,57 @@
   }
 
   .banner-actions .btn {
-    width: 100%;
+    flex: 1;
     justify-content: center;
   }
 
-  .qibla-compass-card {
-    flex-direction: column;
-    gap: 24px;
-    text-align: center;
-  }
-
-  .zakat-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .top-bar {
-    padding: 0 14px;
-    height: 62px;
-  }
-
-  .search-trigger-btn {
-    min-width: unset;
-    padding: 8px 12px;
-  }
-
-  .search-trigger-btn kbd {
-    display: none;
-  }
-
-  .search-trigger-btn span {
-    font-size: 0.8rem;
-  }
-
-  .persistent-prayer-ticker {
-    padding: 4px 8px;
-    font-size: 0.75rem;
-    gap: 5px;
-  }
-
-  .persistent-prayer-ticker #ticker-prayer-label span {
-    display: none;
-  }
-
+  /* المشغل الصوتي الموحد في وضع الهاتف */
   .global-audio-player {
-    bottom: 60px; /* Sits cleanly above the 60px bottom nav */
+    bottom: calc(62px + var(--safe-bottom));
     padding: 8px 14px;
-    z-index: 960;
+    z-index: 970;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 
   .player-inner {
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
   .player-right {
-    display: none; /* Hide volume slider on mobile for cleaner layout */
+    display: none; /* إخفاء سلايدر الصوت في الهاتف لتوفير المساحة */
   }
 
   .player-track-info {
     min-width: unset;
     flex: 1;
+    gap: 10px;
   }
 
   .player-artwork {
     width: 38px;
     height: 38px;
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .player-title {
-    max-width: 180px;
+    max-width: 160px;
     font-size: 0.85rem;
   }
 
   .player-subtitle {
     font-size: 0.72rem;
+    max-width: 160px;
   }
 
   .player-controls {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .player-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
   }
 
   .player-btn-main {
@@ -199,62 +244,243 @@
   }
 }
 
-/* Small Mobile Screens (<= 576px) */
-@media (max-width: 576px) {
-  .grid-2, .grid-3, .grid-4 {
-    grid-template-columns: 1fr;
+/* --------------------------------------------------------------------------
+   4. الهواتف الذكية القياسية والمتوسطة (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* تحويل كافة النوافذ المنبثقة إلى Bottom Sheets عصرية وسلسة */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
   }
 
-  .prayer-times-row {
-    grid-template-columns: repeat(2, 1fr);
+  .modal-box {
+    border-radius: 26px 26px 0 0;
+    max-height: 88vh;
+    max-height: 88dvh;
+    width: 100%;
+    max-width: 100%;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    padding: 18px 20px calc(24px + var(--safe-bottom)) 20px;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .page-section {
-    padding: 14px;
+  .modal-overlay.active .modal-box {
+    transform: translateY(0);
   }
 
-  .section-banner {
-    padding: 16px;
-    border-radius: var(--radius-md);
+  .modal-drag-handle {
+    display: block;
   }
 
-  .banner-content h2 {
-    font-size: 1.35rem;
-  }
-
-  .mushaf-container {
-    padding: 18px 14px;
-  }
-
-  .mushaf-text-flow {
-    font-size: 1.4rem;
-    line-height: 2.2;
-  }
-
+  /* بطاقة الصلاة الرئيسية للموبايل */
   .prayer-hero-card {
     flex-direction: column;
-    gap: 20px;
-    padding: 20px 16px;
+    align-items: stretch;
+    gap: 18px;
+    padding: 22px 18px;
+    border-radius: var(--radius-lg);
   }
 
   .countdown-box {
     width: 100%;
+    padding: 14px;
   }
 
   .countdown-time {
-    font-size: 1.8rem;
+    font-size: 2rem;
+  }
+
+  /* شبكة مواقيت الصلوات */
+  .prayer-times-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .prayer-time-card {
+    padding: 14px 10px;
+  }
+
+  .prayer-card-time {
+    font-size: 1.18rem;
+  }
+
+  /* مصحف القراءة */
+  .mushaf-container {
+    padding: 20px 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .mushaf-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .mushaf-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .surah-banner-title {
+    font-size: 1.7rem;
+  }
+
+  .bismillah-text {
+    font-size: 1.45rem;
+    margin: 16px 0 20px 0;
+  }
+
+  .mushaf-text-flow {
+    font-size: 1.45rem;
+    line-height: 2.4;
+    word-spacing: 2px;
+  }
+
+  /* بوصلة القبلة */
+  .compass-container {
+    width: 220px;
+    height: 220px;
+  }
+
+  .qibla-degree {
+    font-size: 2.4rem;
+  }
+
+  /* مسبحة التسبيح الإلكترونية */
+  .sebha-hero {
+    padding: 24px 16px;
+    border-radius: var(--radius-lg);
   }
 
   .sebha-display {
-    width: 180px;
-    height: 180px;
+    width: 190px;
+    height: 190px;
+    margin: 20px 0;
   }
 
   .sebha-count-number {
-    font-size: 2.8rem;
+    font-size: 3rem;
   }
 
-  .quran-reciter-selector-wrap, #quran-main-reciter-select {
-    width: 100%;
+  /* حاسبة الزكاة */
+  .zakat-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zakat-due-amount {
+    font-size: 2.2rem;
+  }
+
+  /* الأحاديث والأسماء الإسلامية والفواصل */
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. الهواتف الصغيرة والشاشات الضيقة (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+
+  .top-bar {
+    padding: 0 10px;
+    height: 56px;
+  }
+
+  .mobile-app-brand span {
+    font-size: 0.95rem;
+  }
+
+  .top-bar-center {
+    display: none; /* إخفاء شريط التيكر من الهيدر في الشاشات شديدة الصغر لتفادي الازدحام */
+  }
+
+  .page-section {
+    padding: 14px 10px;
+  }
+
+  .section-banner {
+    padding: 16px 14px;
+  }
+
+  .banner-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  /* تحسين شريط التنقل السفلي */
+  .mobile-nav-item {
+    min-width: 44px;
+    padding: 2px 4px;
+    font-size: 0.68rem;
+  }
+
+  .mobile-nav-item i {
+    font-size: 1.05rem;
+  }
+
+  /* تصغير المشغل الصوتي */
+  .player-title {
+    max-width: 120px;
+    font-size: 0.8rem;
+  }
+
+  .player-subtitle {
+    max-width: 120px;
+    font-size: 0.68rem;
+  }
+
+  .player-progress-container {
+    display: none; /* شريط تقدم مضغوط جداً */
+  }
+
+  .surah-name {
+    font-size: 1.05rem;
+  }
+
+  .surah-number-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .name-arabic {
+    font-size: 1.65rem;
+  }
+
+  .modal-actions-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. الشاشات فائقة الصغر (<= 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .mobile-nav-item span {
+    font-size: 0.62rem;
+  }
+  
+  .prayer-times-row {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
   }
 }

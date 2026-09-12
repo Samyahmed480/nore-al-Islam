@@ -156,8 +156,24 @@ class AppController {
     update();
   }
 
-  // إدارة التنقل بين التبويبات والأقسام
+  // إدارة التنقل بين التبويبات والأقسام ودعم الهاتف
   bindNavigation() {
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMoreBtn = document.getElementById('mobile-more-btn');
+
+    const openDrawer = () => {
+      if (sidebar) sidebar.classList.add('mobile-open');
+      if (backdrop) backdrop.classList.add('active');
+    };
+
+    const closeDrawer = () => {
+      if (sidebar) sidebar.classList.remove('mobile-open');
+      if (backdrop) backdrop.classList.remove('active');
+    };
+
     // روابط السايدبار والشريط السفلي
     const navLinks = document.querySelectorAll('[data-tab]');
     navLinks.forEach(link => {
@@ -165,21 +181,44 @@ class AppController {
         e.preventDefault();
         const tabId = link.getAttribute('data-tab');
         this.switchTab(tabId);
-
-        // إغلاق السايدبار في الموبايل إذا كان مفتوحاً
-        const sidebar = document.getElementById('app-sidebar');
-        if (sidebar) sidebar.classList.remove('mobile-open');
+        closeDrawer();
       });
     });
 
     // زر القائمة للموبايل
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     if (mobileMenuBtn) {
       mobileMenuBtn.addEventListener('click', () => {
-        const sidebar = document.getElementById('app-sidebar');
-        if (sidebar) sidebar.classList.toggle('mobile-open');
+        if (sidebar && sidebar.classList.contains('mobile-open')) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
       });
     }
+
+    if (mobileMoreBtn) {
+      mobileMoreBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDrawer();
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDrawer);
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', closeDrawer);
+    }
+
+    // إغلاق النوافذ المنبثقة عند النقر على الخلفية
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+        }
+      });
+    });
   }
 
   switchTab(tabId) {
@@ -743,7 +782,7 @@ class AppController {
     this.bindMushafControls();
   }
 
-  // تعبئة ومزامنة جميع القوائم المنسدلة لاختيار الشيخ والقارئ
+  // تعبئة ومزامنة جميع القوائم المنسدلة لاختيار الشيخ والقارئ مع التصنيف الذكي
   populateRecitersDropdowns() {
     const settings = storage.getSettings();
     const currentReciter = settings.defaultReciter || 'Alafasy_128kbps';
@@ -752,9 +791,30 @@ class AppController {
     const mushafSelect = document.getElementById('mushaf-reciter-select');
     const settingSelect = document.getElementById('setting-default-reciter');
 
-    const optionsHtml = QURAN_RECITERS.map(r => `
-      <option value="${r.subFolder}" ${r.subFolder === currentReciter ? 'selected' : ''}>${r.name}</option>
-    `).join('');
+    // تصنيف وترتيب القراء
+    const categoriesMap = {};
+    QURAN_RECITERS.forEach(r => {
+      const cat = r.category || 'مشاهير القراء';
+      if (!categoriesMap[cat]) categoriesMap[cat] = [];
+      categoriesMap[cat].push(r);
+    });
+
+    const categoryLabels = {
+      'أئمة الحرمين الشريفين': '🕋 أئمة الحرمين الشريفين',
+      'عمالقة التلاوة الكلاسيكية': '🎙️ عمالقة ورواد التلاوة',
+      'مشاهير القراء المعاصرين': '🌟 مشاهير القراء والتلاوات الخاشعة',
+      'الروايات والقراءات الأخرى': '📖 الروايات والقراءات (ورش، قالون، الدوري، السوسي)'
+    };
+
+    let optionsHtml = '';
+    for (const [catName, reciters] of Object.entries(categoriesMap)) {
+      const label = categoryLabels[catName] || catName;
+      optionsHtml += `<optgroup label="${label}">`;
+      reciters.forEach(r => {
+        optionsHtml += `<option value="${r.subFolder}" ${r.subFolder === currentReciter ? 'selected' : ''}>${r.name}</option>`;
+      });
+      optionsHtml += `</optgroup>`;
+    }
 
     const bindReciterChange = (selectEl) => {
       if (!selectEl) return;
@@ -1070,6 +1130,9 @@ class AppController {
   }
 
   clickZikr(category, zikrId, maxCount) {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(20); } catch(e) {}
+    }
     const done = azkarEngine.handleZikrClick(category, zikrId, maxCount);
     const card = document.getElementById(`zikr-card-${zikrId}`);
     const pill = document.getElementById(`zikr-count-${zikrId}`);
@@ -1077,6 +1140,9 @@ class AppController {
     if (done >= maxCount) {
       if (card) card.classList.add('completed');
       if (pill) pill.innerHTML = '<i class="fas fa-check"></i>';
+      if (navigator.vibrate) {
+        try { navigator.vibrate([35, 50, 35]); } catch(e) {}
+      }
     } else {
       if (pill) pill.textContent = maxCount - done;
     }
@@ -1097,6 +1163,9 @@ class AppController {
     const sebhaDisplay = document.getElementById('sebha-dial-btn');
     if (sebhaDisplay) {
       sebhaDisplay.addEventListener('click', () => {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(22); } catch(e) {}
+        }
         azkarEngine.clickSebha();
         this.updateSebhaDisplay();
       });
@@ -1802,6 +1871,17 @@ class AppController {
 
         resultsContainer.innerHTML = html;
       });
+    }
+  }
+
+  openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add('active');
+      if (modalId === 'global-search-modal') {
+        const input = document.getElementById('global-search-input');
+        if (input) setTimeout(() => input.focus(), 150);
+      }
     }
   }
 
