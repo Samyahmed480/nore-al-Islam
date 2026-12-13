@@ -60,7 +60,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "alafasy_radio",
     name: "إذاعة الشيخ مشاري راشد العفاسي",
-    url: "https://backup.qurango.net/radio/mishary_alafasi",
+    url: "https://qurango.net/radio/mishary_alafasi",
     country: "الكويت",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -68,7 +68,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "abdulbasit_murattal",
     name: "إذاعة الشيخ عبد الباسط عبد الصمد (مرتل)",
-    url: "https://backup.qurango.net/radio/abdulbasit_abdulsamad",
+    url: "https://qurango.net/radio/abdulbasit_abdulsamad",
     fallbackUrls: [
       "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad"
     ],
@@ -79,7 +79,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "abdulbasit_mojawwad",
     name: "إذاعة الشيخ عبد الباسط عبد الصمد (المجود)",
-    url: "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
+    url: "https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -87,7 +87,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "minshawi_murattal",
     name: "إذاعة الشيخ محمد صديق المنشاوي (مرتل)",
-    url: "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi",
+    url: "https://qurango.net/radio/mohammed_siddiq_alminshawi",
     fallbackUrls: [
       "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad"
     ],
@@ -98,7 +98,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "minshawi_mojawwad",
     name: "إذاعة الشيخ محمد صديق المنشاوي (المجود)",
-    url: "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",
+    url: "https://qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -106,7 +106,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "husary_murattal",
     name: "إذاعة الشيخ محمود خليل الحصري (مرتل)",
-    url: "https://backup.qurango.net/radio/mahmoud_khalil_alhussary",
+    url: "https://qurango.net/radio/mahmoud_khalil_alhussary",
     fallbackUrls: [
       "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad"
     ],
@@ -117,7 +117,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "husary_mojawwad",
     name: "إذاعة الشيخ محمود خليل الحصري (المجود)",
-    url: "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad",
+    url: "https://qurango.net/radio/mahmoud_khalil_alhussary_mojawwad",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -125,7 +125,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "muaiqly_radio",
     name: "إذاعة الشيخ ماهر المعيقلي",
-    url: "https://backup.qurango.net/radio/maher",
+    url: "https://qurango.net/radio/maher",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -133,7 +133,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "sudais_radio",
     name: "إذاعة الشيخ عبد الرحمن السديس",
-    url: "https://backup.qurango.net/radio/abdulrahman_alsudaes",
+    url: "https://qurango.net/radio/abdulrahman_alsudaes",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -141,7 +141,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "shuraim_radio",
     name: "إذاعة الشيخ سعود الشريم",
-    url: "https://backup.qurango.net/radio/saud_alshuraim",
+    url: "https://qurango.net/radio/saud_alshuraim",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -157,7 +157,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "dussary_radio",
     name: "إذاعة الشيخ ياسر الدوسري",
-    url: "https://backup.qurango.net/radio/yasser_aldosari",
+    url: "https://qurango.net/radio/yasser_aldosari",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -165,7 +165,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "qatami_radio",
     name: "إذاعة الشيخ ناصر القطامي",
-    url: "https://backup.qurango.net/radio/nasser_alqatami",
+    url: "https://qurango.net/radio/nasser_alqatami",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -173,7 +173,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "tablaway_radio",
     name: "إذاعة الشيخ محمد محمود الطبلاوي",
-    url: "https://backup.qurango.net/radio/mohammad_altablaway",
+    url: "https://qurango.net/radio/mohammad_altablaway",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -181,7 +181,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "banna_radio",
     name: "إذاعة الشيخ محمود علي البنا",
-    url: "https://backup.qurango.net/radio/mahmoud_ali__albanna",
+    url: "https://qurango.net/radio/mahmoud_ali__albanna",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -189,7 +189,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "mustafa_ismail_radio",
     name: "إذاعة الشيخ مصطفى إسماعيل",
-    url: "https://backup.qurango.net/radio/mustafa_ismail",
+    url: "https://qurango.net/radio/mustafa_ismail",
     country: "مصر",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -197,7 +197,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "hazza_radio",
     name: "إذاعة الشيخ هزاع البلوشي",
-    url: "https://backup.qurango.net/radio/hazza",
+    url: "https://qurango.net/radio/hazza",
     country: "عمان",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -213,7 +213,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "shatri_radio",
     name: "إذاعة الشيخ أبو بكر الشاطري",
-    url: "https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri",
+    url: "https://qurango.net/radio/shaik_abu_bakr_al_shatri",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -221,7 +221,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "idrees_abkr_radio",
     name: "إذاعة الشيخ إدريس أبكر",
-    url: "https://backup.qurango.net/radio/idrees_abkr",
+    url: "https://qurango.net/radio/idrees_abkr",
     country: "اليمن",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -229,7 +229,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "fares_abbad_radio",
     name: "إذاعة الشيخ فارس عباد",
-    url: "https://backup.qurango.net/radio/fares_abbad",
+    url: "https://qurango.net/radio/fares_abbad",
     country: "اليمن",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -237,7 +237,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "ajamy_radio",
     name: "إذاعة الشيخ أحمد بن علي العجمي",
-    url: "https://backup.qurango.net/radio/ahmad_alajmy",
+    url: "https://qurango.net/radio/ahmad_alajmy",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -245,7 +245,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "ali_jaber_radio",
     name: "إذاعة الشيخ علي جابر",
-    url: "https://backup.qurango.net/radio/ali_jaber",
+    url: "https://qurango.net/radio/ali_jaber",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -253,7 +253,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "ali_alhuthaifi_radio",
     name: "إذاعة الشيخ علي بن عبد الرحمن الحذيفي",
-    url: "https://backup.qurango.net/radio/ali_alhuthaifi",
+    url: "https://qurango.net/radio/ali_alhuthaifi",
     country: "السعودية",
     category: "قراء",
     logo: "fa-microphone-lines"
@@ -263,7 +263,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "tafsir_radio",
     name: "إذاعة تفسير القرآن الكريم",
-    url: "https://backup.qurango.net/radio/tafseer",
+    url: "https://qurango.net/radio/tafseer",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-book-open"
@@ -271,7 +271,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "ruqyah_radio",
     name: "إذاعة الرقية الشرعية",
-    url: "https://backup.qurango.net/radio/roqiah",
+    url: "https://qurango.net/radio/roqiah",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-shield-halved"
@@ -279,7 +279,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "azkar_sabah_radio",
     name: "إذاعة أذكار الصباح",
-    url: "https://backup.qurango.net/radio/athkar_sabah",
+    url: "https://qurango.net/radio/athkar_sabah",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-hands-praying"
@@ -287,7 +287,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "azkar_masaa_radio",
     name: "إذاعة أذكار المساء",
-    url: "https://backup.qurango.net/radio/athkar_masa",
+    url: "https://qurango.net/radio/athkar_masa",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-moon"
@@ -295,7 +295,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "fatwa_radio",
     name: "إذاعة الفتاوى العامة",
-    url: "https://backup.qurango.net/radio/fatwa",
+    url: "https://qurango.net/radio/fatwa",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-scale-balanced"
@@ -303,7 +303,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "sira_radio",
     name: "إذاعة في ظلال السيرة النبوية",
-    url: "https://backup.qurango.net/radio/fi_zilal_alsiyra",
+    url: "https://qurango.net/radio/fi_zilal_alsiyra",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-book-quran"
@@ -311,7 +311,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "bukhari_radio",
     name: "إذاعة صحيح الإمام البخاري",
-    url: "https://backup.qurango.net/radio/saheh-bokharee",
+    url: "https://qurango.net/radio/saheh-bokharee",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-scroll"
@@ -319,7 +319,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "muslim_radio",
     name: "إذاعة صحيح الإمام مسلم",
-    url: "https://backup.qurango.net/radio/saheh-muslim",
+    url: "https://qurango.net/radio/saheh-muslim",
     country: "برامج إسلامية",
     category: "تفسير",
     logo: "fa-scroll"
