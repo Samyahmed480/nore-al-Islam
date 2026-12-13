@@ -182,6 +182,10 @@ class AppController {
         const tabId = link.getAttribute('data-tab');
         this.switchTab(tabId);
         closeDrawer();
+        // Keep the address bar in sync so a section can be linked and Back works.
+        if (window.location.hash !== '#' + tabId) {
+          window.history.pushState({ tab: tabId }, '', '#' + tabId);
+        }
       });
     });
 
@@ -210,6 +214,24 @@ class AppController {
     if (backdrop) {
       backdrop.addEventListener('click', closeDrawer);
     }
+
+    // Back/forward and deep links: the hash decides which section is shown.
+    const tabFromHash = () => (window.location.hash || '').replace('#', '');
+    window.addEventListener('popstate', () => {
+      const t = tabFromHash() || 'prayer';
+      if (t !== this.currentTab) this.switchTab(t);
+    });
+    window.addEventListener('hashchange', () => {
+      const t = tabFromHash() || 'prayer';
+      if (t !== this.currentTab) this.switchTab(t);
+    });
+    // Apply a deep link after the app's own startup has picked its default tab.
+    const applyHash = () => {
+      const t = tabFromHash();
+      if (t && t !== this.currentTab) this.switchTab(t);
+    };
+    setTimeout(applyHash, 0);
+    window.addEventListener('load', applyHash);
 
     // إغلاق النوافذ المنبثقة عند النقر على الخلفية
     document.querySelectorAll('.modal-overlay').forEach(overlay => {

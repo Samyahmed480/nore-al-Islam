@@ -3,6 +3,22 @@
  * يدعم: قراءة السور، التلاوة الصوتية، التفسير، البحث، والتخزين المحلي بدون إنترنت
  */
 
+/* تحميل نص القرآن المضمّن عند الحاجة (يعمل بدون إنترنت) */
+let quranTextLoading = null;
+function loadBundledQuranText() {
+  if (window.QURAN_TEXT) return Promise.resolve(window.QURAN_TEXT);
+  if (quranTextLoading) return quranTextLoading;
+  quranTextLoading = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'data/quran-text.js';
+    s.async = true;
+    s.onload = () => resolve(window.QURAN_TEXT || {});
+    s.onerror = () => reject(new Error('bundled quran text unavailable'));
+    document.head.appendChild(s);
+  });
+  return quranTextLoading;
+}
+
 class QuranEngine {
   constructor() {
     this.currentSurah = null;
@@ -37,6 +53,27 @@ class QuranEngine {
 
     // 2. قائمة مزودي بيانات القرآن الكريم بالرسم العثماني الموثق (Multi-Provider API)
     const fetchProviders = [
+      // المصدر 0: النص المضمّن داخل التطبيق (يعمل بدون إنترنت تماماً)
+      async () => {
+        const all = await loadBundledQuranText();
+        const local = all && all[id];
+        if (!local || !local.length) throw new Error('No bundled text');
+        return {
+          id: id,
+          name: surahMeta.name,
+          englishName: surahMeta.englishName,
+          bismillahPre: id !== 1 && id !== 9,
+          ayahs: local.map((t, index) => {
+            const num = index + 1;
+            let text = String(t).trim();
+            if (id !== 1 && id !== 9 && num === 1) {
+              text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ/, '').replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/, '').trim() || text;
+            }
+            return { number: num, numberInSurah: num, text: text, surahId: id, surahName: surahMeta.name };
+          })
+        };
+      },
+
       // المصدر 1: AlQuran Cloud (الرسم العثماني المعتمد)
       async () => {
         const res = await fetch(`https://api.alquran.cloud/v1/surah/${id}/quran-uthmani`, { cache: 'no-cache' });

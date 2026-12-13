@@ -14,6 +14,12 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
 
+  <!-- PWA: manifest, icons -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+
   <!-- Google Fonts: Cairo, Amiri, Amiri Quran, Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,79 +58,79 @@
 
       <ul class="nav-links">
         <li class="nav-item">
-          <a class="nav-link active" data-tab="prayer">
+          <a href="#prayer" class="nav-link active" data-tab="prayer">
             <i class="fas fa-clock"></i>
             <span>مواقيت الصلاة والأذان</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="qibla">
+          <a href="#qibla" class="nav-link" data-tab="qibla">
             <i class="fas fa-kaaba"></i>
             <span>اتجاه القبلة المشرفة</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="quran">
+          <a href="#quran" class="nav-link" data-tab="quran">
             <i class="fas fa-book-quran"></i>
             <span>القرآن الكريم والتلاوة</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="azkar">
+          <a href="#azkar" class="nav-link" data-tab="azkar">
             <i class="fas fa-hands-praying"></i>
             <span>حصن المسلم والأذكار</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="sebha">
+          <a href="#sebha" class="nav-link" data-tab="sebha">
             <i class="fas fa-circle-dot"></i>
             <span>السبحة الإلكترونية</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="hadith">
+          <a href="#hadith" class="nav-link" data-tab="hadith">
             <i class="fas fa-scroll"></i>
             <span>الأحاديث النبوية</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="radios">
+          <a href="#radios" class="nav-link" data-tab="radios">
             <i class="fas fa-radio"></i>
             <span>إذاعات القرآن والبث الحي</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="asmaa">
+          <a href="#asmaa" class="nav-link" data-tab="asmaa">
             <i class="fas fa-kaaba"></i>
             <span>أسماء الله الحسنى</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="zakat">
+          <a href="#zakat" class="nav-link" data-tab="zakat">
             <i class="fas fa-hand-holding-dollar"></i>
             <span>حاسبة الزكاة الذكية</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="names">
+          <a href="#names" class="nav-link" data-tab="names">
             <i class="fas fa-users"></i>
             <span>الأسماء الإسلامية</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="calendar">
+          <a href="#calendar" class="nav-link" data-tab="calendar">
             <i class="fas fa-calendar-days"></i>
             <span>التقويم والمناسبات</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="bookmarks">
+          <a href="#bookmarks" class="nav-link" data-tab="bookmarks">
             <i class="fas fa-bookmark"></i>
             <span>الفواصل والمحفوظات</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-tab="settings">
+          <a href="#settings" class="nav-link" data-tab="settings">
             <i class="fas fa-gear"></i>
             <span>الإعدادات والموقع</span>
           </a>
@@ -575,7 +581,7 @@
         <div class="section-banner">
           <div class="banner-content">
             <h2><i class="fas fa-radio"></i> إذاعات القرآن الكريم والبث المباشر</h2>
-            <p>استمع لأكثر من 40 إذاعة إسلامية وقرآنية على مدار الساعة، وشاهد البث المباشر للحرم المكي والنبوي الشريف.</p>
+            <p>استمع لأكثر من 40 إذاعة إسلامية وقرآنية على مدار الساعة، وشاهد البث المباشر للحرم المكي الشريف.</p>
           </div>
         </div>
 
@@ -598,7 +604,7 @@
         </div>
 
         <h3 style="color: var(--accent-gold-light); margin: 36px 0 16px 0; font-size: 1.2rem;">
-          <i class="fas fa-tv"></i> البث التلفزيوني المباشر للحرمين الشريفين
+          <i class="fas fa-tv"></i> البث التلفزيوني المباشر من الحرم المكي الشريف
         </h3>
         <div class="grid-2" id="live-tv-container">
           <!-- قنوات البث الحي -->
@@ -1083,23 +1089,23 @@
 
     <!-- شريط التنقل السفلي للموبايل (Mobile Bottom Navigation Dock) -->
     <nav class="mobile-bottom-nav">
-      <a class="mobile-nav-item active" data-tab="prayer">
+      <a href="#prayer" class="mobile-nav-item active" data-tab="prayer">
         <i class="fas fa-clock"></i>
         <span>الصلاة</span>
       </a>
-      <a class="mobile-nav-item" data-tab="qibla">
+      <a href="#qibla" class="mobile-nav-item" data-tab="qibla">
         <i class="fas fa-kaaba"></i>
         <span>القبلة</span>
       </a>
-      <a class="mobile-nav-item" data-tab="quran">
+      <a href="#quran" class="mobile-nav-item" data-tab="quran">
         <i class="fas fa-book-quran"></i>
         <span>القرآن</span>
       </a>
-      <a class="mobile-nav-item" data-tab="azkar">
+      <a href="#azkar" class="mobile-nav-item" data-tab="azkar">
         <i class="fas fa-hands-praying"></i>
         <span>الأذكار</span>
       </a>
-      <a class="mobile-nav-item" data-tab="sebha">
+      <a href="#sebha" class="mobile-nav-item" data-tab="sebha">
         <i class="fas fa-circle-dot"></i>
         <span>السبحة</span>
       </a>
@@ -1254,6 +1260,9 @@
   <script src="js/names.js"></script>
   <script src="js/radio-tv.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- PWA: service worker registration -->
+  <script src="js/pwa.js"></script>
 
 </body>
 </html>

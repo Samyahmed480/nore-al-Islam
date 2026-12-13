@@ -6,9 +6,8 @@ const ISLAMIC_RADIOS_DATA = [
     name: "إذاعة القرآن الكريم من القاهرة",
     url: "https://stream.radiojar.com/8s5u5tpdtwzuv",
     fallbackUrls: [
-      "https://stream.zeno.fm/fvrrt4tvpg8uv",
-      "https://backup.qurango.net/radio/mix",
-      "http://n12.radiojar.com/8s5u5tpdtwzuv"
+      "http://n12.radiojar.com/8s5u5tpdtwzuv",
+      "https://stream.radiojar.com/8s5u5tpdtwzuv"
     ],
     country: "مصر",
     category: "عامة",
@@ -20,7 +19,7 @@ const ISLAMIC_RADIOS_DATA = [
     url: "https://stream.radiojar.com/0tpy1h0kxtzuv",
     fallbackUrls: [
       "https://stream.radiojar.com/4wqre23fytzuv",
-      "https://backup.qurango.net/radio/mix"
+      "https://backup.qurango.net/radio/mix2"
     ],
     country: "السعودية",
     category: "عامة",
@@ -31,7 +30,7 @@ const ISLAMIC_RADIOS_DATA = [
     name: "إذاعة القرآن الكريم - السعودية (الرياض)",
     url: "https://stream.radiojar.com/0tpy1h0kxtzuv",
     fallbackUrls: [
-      "https://backup.qurango.net/radio/mix"
+      "https://backup.qurango.net/radio/mix2"
     ],
     country: "السعودية",
     category: "عامة",
@@ -40,10 +39,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "sharjah_radio",
     name: "إذاعة القرآن الكريم من الشارقة",
-    url: "https://s1.voscast.com:11340/stream",
-    fallbackUrls: [
-      "https://backup.qurango.net/radio/mix"
-    ],
+    url: "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
     country: "الإمارات",
     category: "عامة",
     logo: "fa-tower-broadcast"
@@ -51,7 +47,7 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "general_quran_mix",
     name: "الإذاعة العامة - تلاوات متنوعة لكبار القراء",
-    url: "https://backup.qurango.net/radio/mix",
+    url: "https://backup.qurango.net/radio/mix2",
     country: "العالم الإسلامي",
     category: "عامة",
     logo: "fa-radio"
@@ -332,17 +328,9 @@ const LIVE_TV_DATA = [
   {
     id: "makkah_live",
     title: "بث مباشر - المسجد الحرام (مكة المكرمة)",
-    description: "قناة القرآن الكريم لنقل الصلوات والطواف من الحرم المكي الشريف مباشرة على مدار 24 ساعة.",
-    embedUrl: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCci_8Gz_yv_w9U_8jV4RzEg",
-    fallbackUrl: "https://www.youtube.com/watch?v=live_stream?channel=UCci_8Gz_yv_w9U_8jV4RzEg",
+    description: "قناة الحرم المكي الشريف: نقل الصلوات والطواف من المسجد الحرام مباشرة على مدار 24 ساعة.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/u_n9a_sWL_M?autoplay=1&mute=1&playsinline=1",
+    fallbackUrl: "https://www.youtube.com/watch?v=u_n9a_sWL_M",
     badge: "مكة المكرمة 🕋"
-  },
-  {
-    id: "madinah_live",
-    title: "بث مباشر - المسجد النبوي الشريف (المدينة المنورة)",
-    description: "قناة السنة النبوية لنقل الصلوات والزيارة من الروضة الشريفة والمسجد النبوي الشريف على مدار الساعة.",
-    embedUrl: "https://www.youtube-nocookie.com/embed/live_stream?channel=UC_X_aM5pYQfD3Pq2B4U9RRA",
-    fallbackUrl: "https://www.youtube.com/watch?v=live_stream?channel=UC_X_aM5pYQfD3Pq2B4U9RRA",
-    badge: "المدينة المنورة 🕌"
   }
 ];
