@@ -19,7 +19,7 @@ const ISLAMIC_RADIOS_DATA = [
     url: "https://stream.radiojar.com/0tpy1h0kxtzuv",
     fallbackUrls: [
       "https://stream.radiojar.com/4wqre23fytzuv",
-      "https://backup.qurango.net/radio/mix2"
+      "https://qurango.net/radio/mix2"
     ],
     country: "السعودية",
     category: "عامة",
@@ -30,7 +30,7 @@ const ISLAMIC_RADIOS_DATA = [
     name: "إذاعة القرآن الكريم - السعودية (الرياض)",
     url: "https://stream.radiojar.com/0tpy1h0kxtzuv",
     fallbackUrls: [
-      "https://backup.qurango.net/radio/mix2"
+      "https://qurango.net/radio/mix2"
     ],
     country: "السعودية",
     category: "عامة",
@@ -47,7 +47,10 @@ const ISLAMIC_RADIOS_DATA = [
   {
     id: "general_quran_mix",
     name: "الإذاعة العامة - تلاوات متنوعة لكبار القراء",
-    url: "https://backup.qurango.net/radio/mix2",
+    url: "https://qurango.net/radio/mix2",
+    fallbackUrls: [
+      "https://qurango.net/radio/mix1"
+    ],
     country: "العالم الإسلامي",
     category: "عامة",
     logo: "fa-radio"
